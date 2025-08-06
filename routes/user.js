@@ -20,6 +20,4 @@ const userRouter = Router();
 })
 
 
-module.exports = {
-        userRouter : userRouter
-}
+module.exports = userRouter;
