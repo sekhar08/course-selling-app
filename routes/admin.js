@@ -1,15 +1,44 @@
 const {Router} = require("express");
 const adminRouter = Router();
+const { adminModel, userModel}  = require("../db");
+const jwt = require("jsonwebtoken");
+const JWT_SECRET = "SUPERSECRETKEYs";
+const bcrypt = require("bcrypt");
 
-adminRouter.post('/login', (req, res) => {
+
+adminRouter.post('/signup', async (req, res) => {
+    const {email, password, firstName, lastName} = req.body;
+
+    await adminModel.create({
+        email,
+        password,
+        firstName,
+        lastName
+    })
     res.json({
-        message: "signup endpoint"
+        status: "success",
     })
 })
 
-adminRouter.post('/signup', (req, res) => {
+
+adminRouter.post('/login', async (req, res) => {
+    const {email, password} = req.body;
+    const admin = await adminModel.findOne({
+        email,
+        password
+    })
+    if (!admin) {
+        res.json({
+            status: "error",
+        })
+    }
+    const token = jwt.sign({
+        id: admin._id
+    }, JWT_SECRET);
+
     res.json({
-        message: "signup endpoint"
+        status: "success",
+        token
     })
 })
 
@@ -39,4 +68,4 @@ adminRouter.delete('/course', (req,res) => {
     })
 })
 
-module.export = adminRouter;
+module.exports = adminRouter;
