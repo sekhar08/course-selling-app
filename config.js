@@ -1,0 +1,8 @@
+const JWT_SECRET = "SUPERSECRETKEY";
+const JWT_ADMIN_SECRET = "SUPERSECRETKEYADMIN";
+
+
+module.exports = {
+    JWT_SECRET,
+    JWT_ADMIN_SECRET
+}
